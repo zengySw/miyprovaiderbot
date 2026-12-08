@@ -17,11 +17,11 @@ or commit it to a public repository.
 
 3. Paste the link people should go to into .env:
 
-   SITE_URL=https://example.com/?mode=mini
+   SITE_URL=https://example.com
    OPEN_IN=telegram
 
-SITE_URL is used exactly as written. For the site in web/ keep ?mode=mini at the
-end, so it opens on the payment screen and not on the sample chat.
+SITE_URL is used exactly as written. The site in web/ detects Telegram itself
+and opens full screen on the payment screen.
 
 OPEN_IN chooses how the link opens:
   telegram  inside Telegram as a Mini App, HTTPS only (default). The link is

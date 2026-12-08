@@ -28,10 +28,9 @@ type Screen = 'chat' | 'home' | 'checkout' | 'success' | 'cancelled';
 
 const isMiniApp = () => new URLSearchParams(window.location.search).get('mode') === 'mini';
 
-function setUpTelegram() {
-  const webApp = window.Telegram?.WebApp;
-  // initData is empty when the page is opened outside Telegram.
-  if (!webApp?.initData) return;
+type WebApp = NonNullable<NonNullable<Window['Telegram']>['WebApp']>;
+
+function setUpTelegram(webApp: WebApp) {
   webApp.ready();
   webApp.expand();
   // Sets the colour of the status bar and Telegram buttons over the white header.
@@ -52,7 +51,7 @@ export default function DemoApp() {
   const navigated = useRef(false);
   const account = accounts[selected];
 
-  useEffect(() => setScreen(isMiniApp() ? 'home' : 'chat'), []);
+  useEffect(() => setScreen((current) => current ?? (isMiniApp() ? 'home' : 'chat')), []);
 
   useEffect(() => {
     if (!navigated.current) return;
@@ -72,7 +71,7 @@ export default function DemoApp() {
 
   function close() {
     const webApp = window.Telegram?.WebApp;
-    if (isMiniApp() && webApp?.initData) webApp.close();
+    if (webApp?.initData) webApp.close();
     else go('chat');
   }
 
@@ -106,7 +105,12 @@ export default function DemoApp() {
       <Script
         src="https://telegram.org/js/telegram-web-app.js"
         onReady={() => {
-          if (isMiniApp()) setUpTelegram();
+          const webApp = window.Telegram?.WebApp;
+          // initData is empty when the page is opened outside Telegram.
+          if (!webApp?.initData) return;
+          setUpTelegram(webApp);
+          // Inside Telegram skip the sample chat, even if the link has no ?mode=mini.
+          setScreen((current) => (current === null || current === 'chat' ? 'home' : current));
         }}
       />
       {screen === 'chat' && <ChatScreen last={last} onPay={openHome} />}
