@@ -1,0 +1,129 @@
+'use client';
+
+import Script from 'next/script';
+import { useEffect, useRef, useState } from 'react';
+import { INITIAL_ACCOUNTS, suggestedAmount, type Payment } from '@/lib/demo';
+import AppShell from './AppShell';
+import ChatScreen from './ChatScreen';
+import HomeScreen from './HomeScreen';
+import { CancelledScreen, CheckoutScreen, SuccessScreen } from './PaymentScreens';
+
+declare global {
+  interface Window {
+    Telegram?: { WebApp?: { initData: string; ready(): void; close(): void } };
+  }
+}
+
+type Screen = 'chat' | 'home' | 'checkout' | 'success' | 'cancelled';
+
+const isMiniApp = () => new URLSearchParams(window.location.search).get('mode') === 'mini';
+
+export default function DemoApp() {
+  // null until mounted: the static HTML cannot know about ?mode=mini,
+  // so rendering a screen early would flash the chat inside Telegram.
+  const [screen, setScreen] = useState<Screen | null>(null);
+  const [accounts, setAccounts] = useState(INITIAL_ACCOUNTS);
+  const [selected, setSelected] = useState(0);
+  const [amount, setAmount] = useState(() => suggestedAmount(INITIAL_ACCOUNTS[0]));
+  const [pending, setPending] = useState<number | null>(null);
+  const [last, setLast] = useState<Payment | null>(null);
+  const navigated = useRef(false);
+  const account = accounts[selected];
+
+  useEffect(() => setScreen(isMiniApp() ? 'home' : 'chat'), []);
+
+  useEffect(() => {
+    if (!navigated.current) return;
+    document.querySelector('h1')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [screen]);
+
+  function go(next: Screen) {
+    navigated.current = true;
+    setScreen(next);
+  }
+
+  function openHome() {
+    setAmount(suggestedAmount(account));
+    go('home');
+  }
+
+  function close() {
+    const webApp = window.Telegram?.WebApp;
+    if (isMiniApp() && webApp?.initData) webApp.close();
+    else go('chat');
+  }
+
+  function selectAccount(index: number) {
+    setSelected(index);
+    setAmount(suggestedAmount(accounts[index]));
+  }
+
+  function checkout(total: number) {
+    setAmount(String(total));
+    setPending(total);
+    go('checkout');
+  }
+
+  function confirm() {
+    if (pending === null) return;
+    setAccounts((list) =>
+      list.map((item, i) =>
+        i === selected
+          ? { ...item, balance: Math.round((item.balance + pending) * 100) / 100 }
+          : item,
+      ),
+    );
+    setLast({ id: account.id, total: pending });
+    setPending(null);
+    go('success');
+  }
+
+  return (
+    <main className="phone">
+      <Script
+        src="https://telegram.org/js/telegram-web-app.js"
+        onReady={() => {
+          if (isMiniApp()) window.Telegram?.WebApp?.ready();
+        }}
+      />
+      {screen === 'chat' && <ChatScreen last={last} onPay={openHome} />}
+      {screen !== null && screen !== 'chat' && (
+        <AppShell
+          isHome={screen === 'home'}
+          onClose={close}
+          onBack={() => {
+            setPending(null);
+            go('home');
+          }}
+        >
+          {screen === 'home' && (
+            <HomeScreen
+              accounts={accounts}
+              selected={selected}
+              amount={amount}
+              onSelect={selectAccount}
+              onAmountChange={setAmount}
+              onSubmit={checkout}
+            />
+          )}
+          {screen === 'checkout' && pending !== null && (
+            <CheckoutScreen
+              account={account}
+              total={pending}
+              onConfirm={confirm}
+              onCancel={() => {
+                setPending(null);
+                go('cancelled');
+              }}
+            />
+          )}
+          {screen === 'success' && last && (
+            <SuccessScreen account={account} payment={last} onHome={openHome} onClose={close} />
+          )}
+          {screen === 'cancelled' && <CancelledScreen onHome={openHome} />}
+        </AppShell>
+      )}
+    </main>
+  );
+}

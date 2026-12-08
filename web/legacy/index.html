@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#0b1729">
+    <title>Мій Провайдер · Демо оплати</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #081221;
+            color: #f4f8ff;
+            font: 16px/1.45 system-ui, -apple-system, sans-serif
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #fdac58;
+            outline-offset: 3px
+        }
+
+        .phone {
+            max-width: 450px;
+            margin: auto;
+            min-height: 100dvh;
+            background: #101f34;
+            display: flex;
+            flex-direction: column;
+            position: relative
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 19px;
+            background: #16273e;
+            border-bottom: 1px solid #284058
+        }
+
+        .brand {
+            width: 44px;
+            height: 44px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: #eafffa;
+            color: #064d44;
+            font-weight: 900;
+            letter-spacing: -.08em;
+            flex: none
+        }
+
+        .tag {
+            margin-left: auto;
+            background: #3c2b1d;
+            color: #ffcf9f;
+            border: 1px solid #6b4e32;
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: .73rem;
+            font-weight: 850;
+            letter-spacing: .06em
+        }
+
+        .mute {
+            color: #a6bed5;
+            font-size: .87rem
+        }
+
+        .chat {
+            flex: 1;
+            padding: 25px 17px 20px;
+            background-image: radial-gradient(#263b55 1px, transparent 1px);
+            background-size: 18px 18px
+        }
+
+        .day {
+            display: table;
+            margin: 12px auto 27px;
+            padding: 5px 12px;
+            background: #203653;
+            border-radius: 20px;
+            font-size: .81rem;
+            color: #cadef3
+        }
+
+        .bubble {
+            border-radius: 18px 18px 18px 5px;
+            padding: 16px;
+            background: #1a304b;
+            max-width: 94%;
+            margin: 0 0 10px;
+            box-shadow: 0 8px 20px #070e1d35
+        }
+
+        .bubble p {
+            margin: 5px 0 0
+        }
+
+        .paidBubble {
+            background: #123d39;
+            border: 1px solid #1d6155
+        }
+
+        .quick,
+        .primary,
+        .outline,
+        .ghost,
+        .chip {
+            border: 0;
+            border-radius: 13px;
+            padding: 13px 16px;
+            font-weight: 750;
+            min-height: 46px
+        }
+
+        .quick {
+            width: 94%;
+            background: #23435c;
+            color: #b3f5e9
+        }
+
+        .bar {
+            padding: 12px 17px max(16px, env(safe-area-inset-bottom));
+            background: #172a42;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .bar span {
+            color: #aac0d5
+        }
+
+        .bar button {
+            background: #235b65;
+            color: #e6fffb
+        }
+
+        .app {
+            flex: 1;
+            background: #f3f7f9;
+            color: #172a3d;
+            display: flex;
+            flex-direction: column
+        }
+
+        .appTop {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 16px;
+            background: #fff;
+            border-bottom: 1px solid #dce7ea
+        }
+
+        .appTop b {
+            flex: 1
+        }
+
+        .icon {
+            border: 0;
+            border-radius: 35px;
+            background: #e9f1f3;
+            color: #1c4052;
+            min-width: 42px;
+            min-height: 42px;
+            font-size: 1.35rem
+        }
+
+        .pane {
+            padding: 19px 17px max(24px, env(safe-area-inset-bottom));
+            flex: 1
+        }
+
+        .note {
+            padding: 10px 13px;
+            background: #fff0dd;
+            border: 1px solid #ffd49c;
+            border-radius: 12px;
+            color: #704514;
+            font-size: .86rem;
+            margin: 0 0 14px
+        }
+
+        .card {
+            padding: 17px;
+            border-radius: 19px;
+            margin-bottom: 13px;
+            background: #fff;
+            border: 1px solid #dce7ea
+        }
+
+        .balance {
+            background: #075951;
+            color: #fff;
+            border: 0
+        }
+
+        .number {
+            font-size: 2.2rem;
+            font-weight: 850;
+            line-height: 1.14;
+            letter-spacing: -.045em;
+            margin: 3px 0 7px
+        }
+
+        .balance small {
+            color: #c2f2e8
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .row+.row {
+            margin-top: 10px
+        }
+
+        .sub {
+            color: #456375;
+            font-size: .875rem
+        }
+
+        .primary {
+            background: #07665c;
+            color: #fff;
+            width: 100%;
+            margin-top: 7px
+        }
+
+        .outline {
+            background: #e3f1ef;
+            color: #075951;
+            width: 100%;
+            margin-top: 7px
+        }
+
+        .ghost {
+            background: transparent;
+            color: #315364;
+            width: 100%;
+            margin-top: 5px
+        }
+
+        .amount {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 13px;
+            border: 1px solid #a3babf;
+            border-radius: 12px;
+            margin: 9px 0
+        }
+
+        .amount input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font-weight: 800;
+            font-size: 1.45rem
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px
+        }
+
+        .chip {
+            min-height: 38px;
+            padding: 5px 10px;
+            background: #eef5f5;
+            color: #144d48
+        }
+
+        .chip[aria-pressed=true] {
+            background: #c9eee7;
+            box-shadow: inset 0 0 0 1px #2a8f80
+        }
+
+        .status {
+            display: grid;
+            place-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 22px;
+            background: #d6f4eb;
+            color: #066455;
+            font-weight: 900;
+            font-size: 1.7rem;
+            margin-bottom: 16px
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            line-height: 1.16;
+            margin: 4px 0 13px
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin: 0 0 6px
+        }
+
+        p {
+            margin: 0 0 12px
+        }
+
+        .err {
+            color: #a22932;
+            font-size: .88rem
+        }
+
+        .id {
+            font-variant-numeric: tabular-nums
+        }
+
+        select {
+            max-width: 100%;
+            padding: 9px;
+            border: 1px solid #adc4c8;
+            border-radius: 10px;
+            background: white;
+            color: #172a3d;
+            font: inherit
+        }
+
+        @media(min-width:540px) {
+            .phone {
+                margin: 24px auto;
+                min-height: min(840px, calc(100dvh - 48px));
+                border: 1px solid #30455b;
+                border-radius: 28px;
+                overflow: hidden;
+                box-shadow: 0 24px 90px #0007
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="phone" id="root"></main>
+    <script>
+        const root = document.querySelector('#root'), accounts = [{ id: 'DEMO-7421', service: 'Домашній інтернет', plan: 'SPEED 500', sum: 449, balance: -449, where: 'Одеса · зразок' }, { id: 'DEMO-1836', service: 'Кабельне ТБ', plan: 'Кабельне ТБ', sum: 299, balance: -299, where: 'Марганець · зразок' }];
+        const inTelegram = new URLSearchParams(location.search).get('mode') === 'mini'; let page = inTelegram ? 'home' : 'chat', sel = 0, total = 449, err = '', pending = null, last = null;
+        const money = n => new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(n) + ' грн';
+        const safeAmount = s => typeof s === 'string' && /^\d{1,5}([,.]\d{1,2})?$/.test(s.trim()) ? Number(s.trim().replace(',', '.')) : NaN;
+        const go = x => { page = x; err = ''; render(); document.querySelector('h1')?.focus({ preventScroll: true }); scrollTo(0, 0) };
+        function render() { const a = accounts[sel]; root.innerHTML = page === 'chat' ? `<header class="top"><div class="brand" aria-hidden="true">МП</div><div><strong>Мій Провайдер · Демо</strong><div class="mute">Приклад чату Telegram</div></div><span class="tag">ДЕМО</span></header><section class="chat"><div class="day">Сьогодні</div><div class="bubble"><strong>Вітаємо!</strong><p>Тут можна перевірити баланс і поповнити рахунок. Натисніть «Сплатити», щоб відкрити міні-застосунок.</p></div><button class="quick" data-act="home">Сплатити</button>${last ? `<div class="bubble paidBubble" style="margin-top:14px"><strong>Тестове поповнення зараховано</strong><p>${last.id} · ${money(last.total)}</p></div>` : ''}</section><footer class="bar"><button class="quick" style="width:auto" data-act="home">Сплатити</button><span>Меню тестового бота</span></footer>` : `<section class="app"><header class="appTop"><button class="icon" data-act="${page === 'home' ? 'close' : 'back'}" aria-label="${page === 'home' ? 'Закрити' : 'Назад'}">${page === 'home' ? '×' : '‹'}</button><b>Мій Провайдер</b><span class="tag">ДЕМО</span></header><div class="pane"><p class="note" role="note">Тестовий режим. Без реальних даних і списання грошей.</p>${page === 'home' ? `<h1 tabindex="-1">Оплата послуг</h1><div class="card"><div class="row"><label for="contract" class="sub">Договір</label><select id="contract">${accounts.map((b, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${b.id}</option>`).join('')}</select></div><div class="row"><strong>${a.plan}</strong><span class="sub">${a.where}</span></div></div><div class="card balance"><div>Поточний баланс</div><div class="number">${money(a.balance)}</div><small>Рекомендовано поповнити: ${money(Math.max(0, -a.balance))}</small></div><form id="payForm" class="card" novalidate><label for="amount"><strong>Сума поповнення</strong></label><div class="amount"><input id="amount" inputmode="decimal" value="${String(total).replace(',', '.')}" maxlength="8" autocomplete="off" aria-describedby="amountError"><b>₴</b></div><div class="chips">${[100, 299, 449].map(n => `<button type="button" class="chip" data-sum="${n}" aria-pressed="${Number(total) === n}">${n} ₴</button>`).join('')}</div><div class="err" id="amountError" role="alert">${err}</div><button class="primary" type="submit">Перейти до тестової оплати</button></form>` : page === 'checkout' ? `<h1 tabindex="-1">Підтвердження оплати</h1><div class="card"><h2>Тестова платіжна сторінка</h2><div class="row"><span class="sub">Договір</span><strong>${a.id}</strong></div><div class="row"><span class="sub">Сума</span><strong>${money(pending)}</strong></div><div class="row"><span class="sub">Спосіб</span><strong>Демо-картка •• 4242</strong></div></div><button class="primary" data-act="confirm">Підтвердити тестову оплату</button><button class="ghost" data-act="cancel">Скасувати</button>` : page === 'success' ? `<div class="status">✓</div><h1 tabindex="-1">Тестову оплату зараховано</h1><div class="card"><div class="row"><span class="sub">Договір</span><strong>${last.id}</strong></div><div class="row"><span class="sub">Поповнення</span><strong>${money(last.total)}</strong></div><div class="row"><span class="sub">Новий баланс</span><strong>${money(a.balance)}</strong></div></div><button class="primary" data-act="home">До рахунку</button><button class="outline" data-act="close">Повернутися до чату</button>` : `<h1 tabindex="-1">Оплату скасовано</h1><p>Кошти не списано. Баланс не змінився.</p><button class="primary" data-act="home">Повернутися до рахунку</button>`}</div></section>`; }
+        root.addEventListener('change', e => { if (e.target.id === 'contract') { sel = Number(e.target.value); total = Math.max(0, -accounts[sel].balance) || accounts[sel].sum; err = ''; render() } });
+        root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sum) { total = Number(b.dataset.sum); err = ''; render(); return } const k = b.dataset.act; if (k === 'home') { total = Math.max(0, -accounts[sel].balance) || accounts[sel].sum; go('home') } if (k === 'close') { if (inTelegram && window.Telegram?.WebApp?.initData) { window.Telegram.WebApp.close() } else { go('chat') } } if (k === 'back') { pending = null; go('home') } if (k === 'cancel') { pending = null; go('cancelled') } if (k === 'confirm' && page === 'checkout' && pending !== null) { const a = accounts[sel]; a.balance = Math.round((a.balance + pending) * 100) / 100; last = { id: a.id, total: pending }; pending = null; go('success') } });
+        root.addEventListener('submit', e => { if (e.target.id !== 'payForm') return; e.preventDefault(); const candidate = safeAmount(document.querySelector('#amount').value); if (!Number.isFinite(candidate) || candidate < 1 || candidate > 10000) { document.querySelector('#amountError').textContent = 'Вкажіть тестову суму від 1 до 10 000 грн.'; return } total = candidate; pending = candidate; go('checkout') }); render(); if (inTelegram) { window.addEventListener('load', () => window.Telegram?.WebApp?.ready()); }
+    </script>
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+</body>
+
+</html>
