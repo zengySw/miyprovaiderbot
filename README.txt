@@ -15,9 +15,21 @@ Setup
 The bot reads TOKEN from .env. BOT_US is ignored. Do not send the token in chat
 or commit it to a public repository.
 
-To enable the Mini App button, optionally set DEMO_SITE_URL to the HTTPS URL
-where the site is hosted (see "Website" below). Without it, the bot still starts and responds
-to /start with a welcome message, but does not show a Mini App button.
+3. Paste the link people should go to into .env:
+
+   SITE_URL=https://example.com/?mode=mini
+   OPEN_IN=telegram
+
+SITE_URL is used exactly as written. For the site in web/ keep ?mode=mini at the
+end, so it opens on the payment screen and not on the sample chat.
+
+OPEN_IN chooses how the link opens:
+  telegram  inside Telegram as a Mini App, HTTPS only (default). The link is
+            on the button under /start and on the chat menu button.
+  browser   as an ordinary link, on the button under /start only.
+
+Without SITE_URL the bot still responds to /start, but shows no button.
+Restart the bot after changing .env.
 
 Website
 -------
@@ -41,8 +53,8 @@ Run with Python 3.9 or newer:
    python bot.py
 
 The script checks that the bot has no webhook, then configures the menu button
-and /start command. It polls Telegram until stopped with Ctrl+C. The Mini App menu button remains
-configured after the process stops, but /start replies will stop.
+and /start command. It polls Telegram until stopped with Ctrl+C. The menu button
+remains configured after the process stops, but /start replies will stop.
 
 Demo flow
 ---------

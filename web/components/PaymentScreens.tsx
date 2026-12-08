@@ -18,7 +18,7 @@ type CheckoutProps = {
 
 export function CheckoutScreen({ account, total, onConfirm, onCancel }: CheckoutProps) {
   return (
-    <>
+    <div className="narrow">
       <h1 tabIndex={-1}>Підтвердження оплати</h1>
       <div className="card">
         <h2>Тестова платіжна сторінка</h2>
@@ -28,7 +28,7 @@ export function CheckoutScreen({ account, total, onConfirm, onCancel }: Checkout
       </div>
       <button type="button" className="primary" onClick={onConfirm}>Підтвердити тестову оплату</button>
       <button type="button" className="ghost" onClick={onCancel}>Скасувати</button>
-    </>
+    </div>
   );
 }
 
@@ -41,7 +41,7 @@ type SuccessProps = {
 
 export function SuccessScreen({ account, payment, onHome, onClose }: SuccessProps) {
   return (
-    <>
+    <div className="narrow">
       <div className="status">✓</div>
       <h1 tabIndex={-1}>Тестову оплату зараховано</h1>
       <div className="card">
@@ -51,16 +51,16 @@ export function SuccessScreen({ account, payment, onHome, onClose }: SuccessProp
       </div>
       <button type="button" className="primary" onClick={onHome}>До рахунку</button>
       <button type="button" className="outline" onClick={onClose}>Повернутися до чату</button>
-    </>
+    </div>
   );
 }
 
 export function CancelledScreen({ onHome }: { onHome: () => void }) {
   return (
-    <>
+    <div className="narrow">
       <h1 tabIndex={-1}>Оплату скасовано</h1>
       <p>Кошти не списано. Баланс не змінився.</p>
       <button type="button" className="primary" onClick={onHome}>Повернутися до рахунку</button>
-    </>
+    </div>
   );
 }

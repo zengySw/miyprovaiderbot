@@ -10,13 +10,35 @@ import { CancelledScreen, CheckoutScreen, SuccessScreen } from './PaymentScreens
 
 declare global {
   interface Window {
-    Telegram?: { WebApp?: { initData: string; ready(): void; close(): void } };
+    Telegram?: {
+      WebApp?: {
+        initData: string;
+        ready(): void;
+        close(): void;
+        expand(): void;
+        isVersionAtLeast(version: string): boolean;
+        setHeaderColor(color: string): void;
+        requestFullscreen(): void;
+      };
+    };
   }
 }
 
 type Screen = 'chat' | 'home' | 'checkout' | 'success' | 'cancelled';
 
 const isMiniApp = () => new URLSearchParams(window.location.search).get('mode') === 'mini';
+
+function setUpTelegram() {
+  const webApp = window.Telegram?.WebApp;
+  // initData is empty when the page is opened outside Telegram.
+  if (!webApp?.initData) return;
+  webApp.ready();
+  webApp.expand();
+  // Sets the colour of the status bar and Telegram buttons over the white header.
+  if (webApp.isVersionAtLeast('6.9')) webApp.setHeaderColor('#ffffff');
+  // Older Telegram apps have no fullscreen mode and stay expanded.
+  if (webApp.isVersionAtLeast('8.0')) webApp.requestFullscreen();
+}
 
 export default function DemoApp() {
   // null until mounted: the static HTML cannot know about ?mode=mini,
@@ -80,11 +102,11 @@ export default function DemoApp() {
   }
 
   return (
-    <main className="phone">
+    <main className="screen">
       <Script
         src="https://telegram.org/js/telegram-web-app.js"
         onReady={() => {
-          if (isMiniApp()) window.Telegram?.WebApp?.ready();
+          if (isMiniApp()) setUpTelegram();
         }}
       />
       {screen === 'chat' && <ChatScreen last={last} onPay={openHome} />}
