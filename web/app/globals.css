@@ -347,6 +347,63 @@ select {
     width: auto
 }
 
+.payIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 64px;
+    height: 34px;
+    border: 1px solid #cfdde0;
+    border-radius: 8px;
+    background: #fff;
+    color: #000
+}
+
+.payIcon svg {
+    width: 56px;
+    height: 24px
+}
+
+.accepted {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px
+}
+
+.methods {
+    margin-inline: 0;
+    min-width: 0
+}
+
+.method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #dce7ea;
+    border-radius: 12px;
+    cursor: pointer
+}
+
+.method:has(input:checked) {
+    border-color: #07665c;
+    background: #eef8f6
+}
+
+.method input {
+    accent-color: #07665c
+}
+
+.hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+}
+
 /* tablets and computers */
 @media (min-width: 900px) {
     body {

@@ -1,4 +1,5 @@
-import { money, type Account, type Payment } from '@/lib/demo';
+import { money, PAY_METHODS, payMethodName, type Account, type PayMethod, type Payment } from '@/lib/demo';
+import PayIcon from './PayIcons';
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
@@ -12,11 +13,13 @@ function Row({ label, value }: { label: string; value: string }) {
 type CheckoutProps = {
   account: Account;
   total: number;
+  method: PayMethod;
+  onMethodChange: (method: PayMethod) => void;
   onConfirm: () => void;
   onCancel: () => void;
 };
 
-export function CheckoutScreen({ account, total, onConfirm, onCancel }: CheckoutProps) {
+export function CheckoutScreen({ account, total, method, onMethodChange, onConfirm, onCancel }: CheckoutProps) {
   return (
     <div className="narrow">
       <h1 tabIndex={-1}>Підтвердження оплати</h1>
@@ -24,8 +27,23 @@ export function CheckoutScreen({ account, total, onConfirm, onCancel }: Checkout
         <h2>Тестова платіжна сторінка</h2>
         <Row label="Договір" value={account.id} />
         <Row label="Сума" value={money(total)} />
-        <Row label="Спосіб" value="Демо-картка •• 4242" />
       </div>
+      <fieldset className="card methods">
+        <legend className="hidden">Спосіб оплати</legend>
+        <h2 aria-hidden="true">Спосіб оплати</h2>
+        {PAY_METHODS.map((item) => (
+          <label key={item.id} className="method">
+            <input
+              type="radio"
+              name="method"
+              checked={method === item.id}
+              onChange={() => onMethodChange(item.id)}
+            />
+            <PayIcon method={item.id} />
+            <span>{item.name}</span>
+          </label>
+        ))}
+      </fieldset>
       <button type="button" className="primary" onClick={onConfirm}>Підтвердити тестову оплату</button>
       <button type="button" className="ghost" onClick={onCancel}>Скасувати</button>
     </div>
@@ -47,6 +65,7 @@ export function SuccessScreen({ account, payment, onHome, onClose }: SuccessProp
       <div className="card">
         <Row label="Договір" value={payment.id} />
         <Row label="Поповнення" value={money(payment.total)} />
+        <Row label="Спосіб" value={payMethodName(payment.method)} />
         <Row label="Новий баланс" value={money(account.balance)} />
       </div>
       <button type="button" className="primary" onClick={onHome}>До рахунку</button>

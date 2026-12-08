@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
-import { INITIAL_ACCOUNTS, suggestedAmount, type Payment } from '@/lib/demo';
+import { INITIAL_ACCOUNTS, suggestedAmount, type PayMethod, type Payment } from '@/lib/demo';
 import AppShell from './AppShell';
 import ChatScreen from './ChatScreen';
 import HomeScreen from './HomeScreen';
@@ -47,6 +47,7 @@ export default function DemoApp() {
   const [selected, setSelected] = useState(0);
   const [amount, setAmount] = useState(() => suggestedAmount(INITIAL_ACCOUNTS[0]));
   const [pending, setPending] = useState<number | null>(null);
+  const [method, setMethod] = useState<PayMethod>('apple');
   const [last, setLast] = useState<Payment | null>(null);
   const navigated = useRef(false);
   const account = accounts[selected];
@@ -95,7 +96,7 @@ export default function DemoApp() {
           : item,
       ),
     );
-    setLast({ id: account.id, total: pending });
+    setLast({ id: account.id, total: pending, method });
     setPending(null);
     go('success');
   }
@@ -137,6 +138,8 @@ export default function DemoApp() {
             <CheckoutScreen
               account={account}
               total={pending}
+              method={method}
+              onMethodChange={setMethod}
               onConfirm={confirm}
               onCancel={() => {
                 setPending(null);

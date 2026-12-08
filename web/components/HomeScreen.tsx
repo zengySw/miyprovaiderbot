@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { debt, money, parseAmount, QUICK_SUMS, type Account } from '@/lib/demo';
+import { debt, money, parseAmount, PAY_METHODS, QUICK_SUMS, type Account } from '@/lib/demo';
+import PayIcon from './PayIcons';
 
 type Props = {
   accounts: Account[];
@@ -85,6 +86,11 @@ export default function HomeScreen({ accounts, selected, amount, onSelect, onAmo
           </div>
           <div className="err" id="amountError" role="alert">{error}</div>
           <button className="primary" type="submit">Перейти до тестової оплати</button>
+          <div className="accepted" role="img" aria-label="Apple Pay, Google Pay, картка">
+            {PAY_METHODS.map((item) => (
+              <PayIcon key={item.id} method={item.id} />
+            ))}
+          </div>
         </form>
       </div>
     </>

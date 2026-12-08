@@ -7,7 +7,17 @@ export type Account = {
   where: string;
 };
 
-export type Payment = { id: string; total: number };
+export type PayMethod = 'apple' | 'google' | 'card';
+
+export const PAY_METHODS: { id: PayMethod; name: string }[] = [
+  { id: 'apple', name: 'Apple Pay' },
+  { id: 'google', name: 'Google Pay' },
+  { id: 'card', name: 'Демо-картка •• 4242' },
+];
+
+export const payMethodName = (id: PayMethod) => PAY_METHODS.find((item) => item.id === id)!.name;
+
+export type Payment = { id: string; total: number; method: PayMethod };
 
 export const INITIAL_ACCOUNTS: Account[] = [
   { id: 'DEMO-7421', plan: 'SPEED 500', sum: 449, balance: -449, where: 'Одеса · зразок' },
